@@ -50,6 +50,26 @@ Then ask Claude to run `check_connection`. If it reports your FTP, you are set.
 `INTERVALS_ICU_ATHLETE_ID` is optional and defaults to `0`, which means the
 account the key belongs to.
 
+### If your machine blocks executables from user directories
+
+Some managed Windows environments (AppLocker and friends) refuse to run
+`.exe` files installed under the user profile, so `uvx` fails with
+`Failed to spawn: intervals-mcp — Access is denied`. The package is fine; only
+the generated console script is blocked. Start the module directly instead:
+
+```json
+{
+  "mcpServers": {
+    "intervals-icu": {
+      "command": "uv",
+      "args": ["run", "--with", "git+https://github.com/staffanbergvall/intervals-mcp",
+               "python", "-m", "intervals_mcp.server"],
+      "env": { "INTERVALS_ICU_API_KEY": "your-key-here" }
+    }
+  }
+}
+```
+
 ### Zwift
 
 Uploaded workouts appear under **Workouts → Custom → Intervals.icu**. Restart
@@ -144,9 +164,8 @@ real client behind a mock transport. Nothing touches a live calendar.
 The repository ships a path-free `.mcp.json`, so Claude Code picks up your
 working copy when you open the project.
 
-If your machine blocks executables under `.venv/Scripts/` or `.venv/bin/`
-(some managed Windows environments do), run everything through `python -m`
-rather than the `pytest` and `intervals-mcp` entry points.
+On the locked-down machines described above, the same restriction applies to
+`.venv/Scripts/` — run tests as `uv run python -m pytest`, never as `pytest`.
 
 ## Status
 
