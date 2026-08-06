@@ -1,0 +1,24 @@
+# Secrets — must NEVER be committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Prototype artifacts
+prototype/*.out.json
+
+# Working notes kept local by choice (ADR-0004): the design document, the
+# domain glossary, the ADRs and the API research. Present on disk, deliberately
+# not part of the public repository.
+docs/
+CONTEXT.md

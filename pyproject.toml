@@ -1,0 +1,43 @@
+[project]
+name = "intervals-mcp"
+version = "0.1.0"
+description = "MCP server that plans cycling workouts in intervals.icu (and onwards to Zwift and Garmin) and reads the outcomes back"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Staffan Bergvall" }]
+keywords = ["mcp", "intervals.icu", "cycling", "zwift", "garmin", "training"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment :: Simulation",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=2.0.0",
+    "httpx>=0.27",
+    "tzdata>=2026.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/staffanbergvall/intervals-mcp"
+Issues = "https://github.com/staffanbergvall/intervals-mcp/issues"
+
+[project.scripts]
+intervals-mcp = "intervals_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/intervals_mcp"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

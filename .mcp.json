@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "intervals-icu": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "intervals_mcp.server"]
+    }
+  }
+}
