@@ -19,6 +19,9 @@ prototype/*.out.json
 
 # Working notes kept local by choice (ADR-0004): the design document, the
 # domain glossary, the ADRs and the API research. Present on disk, deliberately
-# not part of the public repository.
-docs/
+# not part of the public repository. User-facing docs/ pages ARE published —
+# only these paths are held back.
+docs/design.md
+docs/adr/
+docs/research/
 CONTEXT.md

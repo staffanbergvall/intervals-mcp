@@ -167,6 +167,17 @@ working copy when you open the project.
 On the locked-down machines described above, the same restriction applies to
 `.venv/Scripts/` — run tests as `uv run python -m pytest`, never as `pytest`.
 
+## Documentation
+
+The pages in [`docs/`](docs/) go deeper than this README:
+
+- [Writing workouts](docs/writing-workouts.md) — the syntax, the nesting trap,
+  the length check, and how blocks work
+- [Reading a review](docs/reading-a-review.md) — what compliance, MISSED, form
+  and the hidden Strava activities actually mean
+- [Tool reference](docs/tools.md) — every parameter and default
+- [Troubleshooting](docs/troubleshooting.md) — when something is not working
+
 ## Status
 
 A personal project, shared because it might be useful to someone else. Issues
