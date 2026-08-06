@@ -33,12 +33,20 @@ The same restriction applies to `.venv/Scripts/` when developing: run
 ## `401 Unauthorized — the API key was rejected`
 
 The key is wrong, expired, or has been corrupted on the way in. Get a fresh
-one from intervals.icu under **Settings → Developer Settings**.
+one at <https://intervals.icu/settings>, in the **Developer Settings** section
+at the bottom of the page. Regenerating there invalidates the previous key
+immediately, so update every place you had stored it.
 
 If the key *looks* right in your config, check for a trailing comment or stray
 quotes. In a `.env` file, `KEY=abc123  # my key` is parsed as `abc123` — the
 comment is stripped — but many other tools do not do that, so the safest form
 is no comment on the same line.
+
+## I cannot find Developer Settings
+
+It is at the **bottom** of <https://intervals.icu/settings>, below the sport
+and zone settings — far enough down that it is easy to miss. There is no app
+registration and no OAuth flow: the key is simply displayed there.
 
 ## `403 Forbidden — the key has no access to athlete …`
 

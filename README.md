@@ -19,10 +19,29 @@ intervals.icu understood them the way you meant.
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/) and an intervals.icu API key
-(**Settings → Developer Settings** on intervals.icu).
+You need [uv](https://docs.astral.sh/uv/) and an intervals.icu API key.
 
 Nothing to clone — `uvx` runs the server straight from this repository.
+
+### Getting your API key
+
+1. If you do not have an intervals.icu account yet, create one — it is free —
+   and connect Strava, Garmin, Zwift or whatever records your rides, so your
+   training actually lands there.
+2. Open **<https://intervals.icu/settings>** and scroll to the bottom, to the
+   **Developer Settings** section.
+3. Copy the API key. It is about 25 characters of lowercase letters and
+   digits.
+
+That is all — there is no app to register and no OAuth flow to complete. The
+same section regenerates the key if you ever need to revoke it, which
+immediately invalidates the old one.
+
+You do **not** need `INTERVALS_ICU_ATHLETE_ID`. It defaults to `0`, meaning
+the account the key belongs to. Set it only if you are working with another
+athlete's data, such as one you coach.
+
+### Registering the server
 
 **Claude Code** — put this in `.mcp.json` in your project, or run
 `claude mcp add`:
@@ -46,9 +65,6 @@ macOS, `~/.config/Claude/` on Linux). Restart the app fully — on Windows that
 means File → Exit, not just closing the window.
 
 Then ask Claude to run `check_connection`. If it reports your FTP, you are set.
-
-`INTERVALS_ICU_ATHLETE_ID` is optional and defaults to `0`, which means the
-account the key belongs to.
 
 ### If your machine blocks executables from user directories
 
@@ -144,6 +160,9 @@ The key grants **full read and write access to your intervals.icu account**,
 not just to workouts. Treat it like a password: keep it in your MCP client's
 config or environment, never in a file you commit. This server sends it only
 to `intervals.icu`, over HTTPS, and never logs it.
+
+If you think a key has leaked, regenerate it at
+<https://intervals.icu/settings> — that invalidates the old one at once.
 
 For local development you can put it in a `.env` file instead (see
 `.env.example`); `.env` is gitignored.
